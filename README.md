@@ -6,58 +6,34 @@ Gain more practical experience by using this repository that contains a Python W
 
 [![Powered by Awesome Copilot](https://img.shields.io/badge/Powered_by-Awesome_Copilot-blue?logo=githubcopilot)](https://aka.ms/awesome-github-copilot)
 
-## Requirements
+## Run the project in Codespaces
 
-1. Enable your [GitHub Copilot service](https://github.com/github-copilot/signup)
-1. Open [this repository with Codespaces](https://codespaces.new/MicrosoftDocs/mslearn-copilot-codespaces-python)
+1. Enable your [GitHub Copilot service](https://github.com/github-copilot/signup), then open [this repository with Codespaces](https://codespaces.new/MicrosoftDocs/mslearn-copilot-codespaces-python).
+2. Wait for the Codespace to finish configuring. The container uses Python 3.10 and creates the project virtual environment at `/home/vscode/venv`. VS Code is configured to use that environment, and the dependencies in `requirements.txt` are available there.
+3. The application starts automatically when you attach to the Codespace. The configured command runs Uvicorn with `main:app` in reload mode and listens on `0.0.0.0:8000`.
+4. Open the automatically forwarded **Application** port 8000. The port is private to the Codespace; use the VS Code **Ports** view and select the preview link. The root URL redirects to the interactive API documentation at `/docs`.
 
-## 💪🏽 Exercise
-The current API is not exposing country/{country} which needs to be implemented to list cities. The route should allow only GET HTTP requests with a JSON response providing information from the historical high and low for that country, city, and given month.
+### Try the city-list endpoint
 
-As with any implementation, this addition should include at least one test function to work with the pytest runner and test framework. 
+The `GET /regions/{region}` endpoint returns the cities listed for a region. For example, open the following URL in the port-8000 preview:
 
-### 🛠 Step 1: Add a new route 
-On our first exercise we will create a new route in our API. Go to the main.py file, and by using the inline chat with the following command `ctrl` + `i` (on Windows) or  `cmd` + `i`(on Mac) ask GitHub Copilot to help you create a new API that shows you the cities of a country. 
-
-`> Create a new route that exposes the cities of a country.`
-
-
-This prompt should give you something similar like this:
-
-
-```python
-# Create a new route that exposes the cities of a country:
-@app.get('/countries/{country}')
-def cities(country: str):
-    return list(data[country].keys())
-
+```text
+/regions/Spain
 ```
-Note: Try your new route and refine your prompt until the result is as desired.
 
-### 🔎 Step 2: Create a test
-Now that you have created a new route, let's create a test with Copilot Chat for this route that uses Spain as the country. Remember to select your code and ask Copilot Chat to help you with this specific API that we just have created.
+The response is:
 
-`> /tests help me to create a new test for this route that uses Spain as the country.`
+```json
+["Seville"]
+```
 
-![Copilot Chat image example](./images/ideascopilot.png)
+### Run the tests
 
+From the project directory in the Codespace terminal, run the existing test suite with:
 
-Once Copilot has helped you to create your test, try it. If this is not functioning as expected, feel free to share those details with Copilot in the chat. For example:
-
-`> This test is not quite right, it is not including cities that doesn't exist. Only Seville is part of the API.`
-
-
-It should give you another solution. Keep trying until you achieve the desired result.
-
-### 🐍 Step 3: Use an agent to write the project
-During this step we will be using an agent (workspace) to write the project documentation on how to run this project. In the GitHub Copilot Chat, we will try the following prompt:
-
-`> @workspace help me to use an agent to write the project documentation on how to run it .`
-
-Finally, verify the new endpoint is working by trying it out by going to the `/docs` endpoint and confirming that the endpoint shows up.
-
-
-🚀 Congratulations, through the exercise, you haven't only used copilot to generate code but also done it in an interactive and fun way! You can use GitHub Copilot to not only generate code, but write documentation, test your applications and more.
+```bash
+pytest
+```
 
 
 
